@@ -109,3 +109,5 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+:root { font: 18px/145% var(--sans); }
+h1 { font-size: 56px; margin: 32px 0; }
