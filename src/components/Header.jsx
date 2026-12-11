@@ -1,9 +1,10 @@
-function Header (){
-    return(
-        <header>
-            <h1>Université de Mahdia </h1>
-            <p> Bienvenuee dans notre espace etudiant</p>
-        </header>
-    );
-}
-export default Header;
+import "./Header.css";
+
+export const Header = () => {
+  return (
+    <header className="header">
+      <h1>Institut Supérieur d'Informatique de Mahdia</h1>
+      <h2>ISIMA</h2>
+    </header>
+  );
+};

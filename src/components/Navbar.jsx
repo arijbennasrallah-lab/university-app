@@ -1,11 +1,12 @@
-function Navbar() {
+import { Link } from "react-router-dom";
+import "./Navbar.css";
+
+export const Navbar = () => {
   return (
     <nav className="navbar">
-      <a href="#">Accueil</a>
-      <a href="#">Étudiants</a>
-      <a href="#">Contact</a>
-      <a href="#">A propos</a>
+      <Link to="/">Accueil</Link>
+      <Link to="/etudiants">Étudiants</Link>
+      <Link to="/contact">Contact</Link>
     </nav>
   );
-}
-export default Navbar;
+};

@@ -1,33 +1,29 @@
-import { useState } from "react";
-function StudentCard(props){
-    const [afficher, setAfficher] = useState(false);
-    return (
-        <div className="fiche">
-            <h1>Fiche Etudiant</h1>
-            <img src = {props.image} alt="photo etudiant "/> 
-            <button onClick={() => setAfficher(!afficher)}>
-                {afficher ? "Masquer les informations" : "Afficher les informations"}
-            </button>
-            {afficher && <p>
-                <strong>Nom & Prenom :</strong> {props.NomPrenom}<br></br>
-                <strong>Email :</strong> {props.Email}<br></br>
-                <strong>Telephone : </strong>{props.Telephone}<br></br>
-                <strong>Filiere :</strong> {props.Filiere}<br></br>
-                <strong>Annee d'etude :</strong> <br></br>
-                <strong>Groupe :</strong> {props.Groupe}<br></br>
-                <strong>Ville :</strong> {props.Ville}<br></br>
-                
-            </p>}
+import { Link } from "react-router-dom";
+import "./StudentCard.css";
 
-            <button onClick={props.onSupprimer}>
-                Supprimer
-            </button>
-            <button onClick={props.onModifier}>
-                Modifier
-            </button>
+function StudentCard({ etudiant, onSupprimer, onModifier }) {
+  return (
+    <article className="card">
+      {etudiant.image && (
+        <img
+          className="student-image"
+          src={etudiant.image}
+          alt={`${etudiant.prenom} ${etudiant.nom}`}
+        />
+      )}
+      <h2>Fiche étudiant</h2>
+      <p>Nom & Prénom : {etudiant.prenom} {etudiant.nom}</p>
+      <p>Filière : {etudiant.filiere}</p>
+      <p>Année : {etudiant.anneeEtude}</p>
+      <p>Groupe : {etudiant.groupe}</p>
 
-        </div>
-
-    );
+      <div className="card-actions">
+        <Link to={`/etudiants/${etudiant.id}`}>Voir détails</Link>
+        <button onClick={() => onModifier(etudiant)}>Modifier</button>
+        <button onClick={() => onSupprimer(etudiant.id)}>Supprimer</button>
+      </div>
+    </article>
+  );
 }
+
 export default StudentCard;

@@ -1,10 +1,11 @@
-function Footer (){
-    return(
-        <footer>
-            <p>Université de Mahdia</p>
-            <p>Copyright 2026 - Tous droits réservé </p>
-            <p>Contact : university@gmail.com</p>
-        </footer>
-    );
-}
-export default Footer ;
+import "./Footer.css";
+
+export const Footer = () => {
+  return (
+    <footer className="footer">
+      <p>Institut Supérieur d'Informatique de Mahdia (ISIMA)</p>
+      <p>Contact : isima@isima.rnu.tn</p>
+      <p>© 2026 ISIMA. Tous droits réservés.</p>
+    </footer>
+  );
+};
